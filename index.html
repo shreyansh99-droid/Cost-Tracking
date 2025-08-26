@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExpenseTracker | Login</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <div class="login-container">
+        <img src="logo.png" alt="ExpenseTracker Logo" class="logo">
+        <h1>Track Your Costs Efficiently</h1>
+        
+        <form action="login.php" method="POST">
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required>
+            </div>
+            <div class="form-group">
+    <label for="password">Password</label>
+    <div style="position: relative;">
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+        <button type="button" id="togglePassword" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;">👁️</button>
+    </div>
+</div>
+
+            
+            <button type="submit" class="login-btn">Log In</button>
+
+            
+            <div class="options">
+                <a href="forgot-password">Forgot password?</a>
+                <a href="help">Need help?</a>
+            </div>
+        </form>
+        
+        <div class="create-account">
+            <p>Don't have an account?</p>
+            <a href="signup.html" class="create-account-btn">Create Account</a>
+        </div>
+    </div>
+    <script>
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+
+    togglePassword.addEventListener("click", function () {
+        const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+        passwordInput.setAttribute("type", type);
+        this.textContent = type === "password" ? "👁️" : "🙈";
+    });
+    </script>
+</body>
+</html>
